@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Webcam Capture</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    video, img {
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <video id="video" width="320" height="240" autoplay playsinline></video><br>
+  <button id="snap">Take Photo</button><br><br>
+  <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+  <img id="photo" alt="Captured Image"/>
+
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const photo = document.getElementById('photo');
+    const context = canvas.getContext('2d');
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => video.srcObject = stream)
+      .catch(err => alert("Camera access denied"));
+
+    document.getElementById('snap').onclick = () => {
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      photo.src = canvas.toDataURL('image/png');
+    };
+  </script>
+
+</body>
+</html>
